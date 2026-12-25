@@ -1,6 +1,8 @@
 # Anshika Birthday Page
 
-A self-contained, mobile-friendly birthday webpage made with HTML, CSS and JavaScript. It includes six interactive gift messages, cake and candle interactions, optional synthesized music, and a WhatsApp sharing button.
+A self-contained, mobile-friendly birthday webpage made with HTML, CSS and JavaScript. It includes a client-side password screen, six interactive gift messages, cake and candle interactions, optional synthesized music, and a WhatsApp sharing button.
+
+The password screen is a fun entry gate only, not real security. The site is static and its source is public, so the password can be found by anyone who inspects the code.
 
 ## Website
 

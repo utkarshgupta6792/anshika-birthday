@@ -14,7 +14,7 @@
       font-family:Georgia,"Times New Roman",serif; text-align:center;
       background:radial-gradient(ellipse at 50% 5%,#7e315e 0,#492247 38%,#1b102b 100%);
     }
-    button { font:inherit; -webkit-tap-highlight-color:transparent; }
+    button,input { font:inherit; -webkit-tap-highlight-color:transparent; }
     .page { min-height:100vh; min-height:100svh; padding:clamp(28px,7vh,64px) 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
     .hidden { display:none!important; }
     .wrap { width:min(100%,520px); }
@@ -26,8 +26,11 @@
     .heart { font-size:clamp(3.5rem,15vw,5rem); animation:heartbeat 1.4s ease-in-out infinite; }
     .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:8px; margin:8px 5px; padding:13px 22px; border:0; border-radius:999px; color:#fff; background:linear-gradient(120deg,#f33f88,#ff9abe); box-shadow:0 8px 22px #f33f8840; font-weight:700; cursor:pointer; transition:transform .18s,filter .18s; }
     .button:hover { filter:brightness(1.08); transform:translateY(-2px); }
-    .button:focus-visible,.giftbox:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .button:focus-visible,.giftbox:focus-visible,.password-input:focus-visible { outline:3px solid #fff; outline-offset:3px; }
     .button.secondary { background:#ffffff18; border:1px solid #ffffff4a; }
+    .password-input { display:block; width:100%; min-height:50px; margin:18px 0 8px; padding:12px 16px; border:1px solid #ffffff55; border-radius:14px; color:white; background:#ffffff12; text-align:center; }
+    .password-input::placeholder { color:#ffffffa6; }
+    #passwordError { min-height:1.5em; color:#ffd1df; }
     #giftGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .giftbox { min-width:0; min-height:140px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:14px 8px; border:1px solid #ffb8da8c; border-radius:20px; color:white; background:linear-gradient(145deg,#a9437d,#4c2059); box-shadow:0 8px 20px #0004; cursor:pointer; transition:transform .2s,opacity .2s; }
     .giftbox:not(:disabled):hover { transform:translateY(-3px); }
@@ -52,7 +55,23 @@
 <body>
   <div id="confetti" aria-hidden="true"></div>
   <main>
-    <section class="page" id="home" aria-labelledby="welcomeTitle">
+    <section class="page" id="passwordPage" aria-labelledby="passwordTitle">
+      <div class="wrap">
+        <div class="heart" aria-hidden="true">🔐</div>
+        <h1 class="glow" id="passwordTitle">A little secret for Anshika</h1>
+        <div class="card">
+          <p>Enter the special date to open your birthday page ❤️</p>
+          <form onsubmit="unlock(event)">
+            <label class="fine" for="pagePassword">Password</label>
+            <input class="password-input" id="pagePassword" type="password" placeholder="Enter the password" autocomplete="off" required>
+            <p id="passwordError" role="alert" aria-live="polite"></p>
+            <button class="button" type="submit">Unlock your page ✨</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="home" aria-labelledby="welcomeTitle" aria-hidden="true">
       <div class="wrap">
         <div class="heart" aria-hidden="true">💗</div>
         <h1 class="glow" id="welcomeTitle">A Little Something For Anshika</h1>
@@ -124,6 +143,7 @@
   </main>
 
   <script>
+    const pagePassword = "30 December";
     const gifts = [
       { title:"A little letter 💌", message:"Dear Anshika, tumhari smile hamesha bani rahe. Tumhari life mein har din ek nayi khushi lekar aaye. ❤️" },
       { title:"A little reminder 🎀", message:"Sometimes, people don't realize how special they are. But you are one of those people who make ordinary moments beautiful. May your smile never fade, your dreams always come true, and your life be filled with countless reasons to be happy. ❤️" },
@@ -135,6 +155,22 @@
     const melody = [262,330,392,330,294,349,440,349,262,330,392,440,392,330,294,349];
     let opened = 0, active = -1, musicOn = false, audioContext = null, musicTimer = null, noteIndex = 0;
 
+    function unlock(event) {
+      event.preventDefault();
+      const input = document.getElementById("pagePassword");
+      if (input.value.trim().toLowerCase() !== pagePassword.toLowerCase()) {
+        document.getElementById("passwordError").textContent = "Password sahi nahi hai. Dobara try karein.";
+        input.select();
+        return;
+      }
+      document.getElementById("passwordPage").classList.add("hidden");
+      document.getElementById("passwordPage").setAttribute("aria-hidden", "true");
+      const home = document.getElementById("home");
+      home.classList.remove("hidden");
+      home.setAttribute("aria-hidden", "false");
+      input.value = "";
+      home.querySelector("button").focus();
+    }
     function showPage(id) {
       document.querySelectorAll(".page").forEach(page => {
         const isCurrent = page.id === id;
