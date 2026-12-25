@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24132f">
+  <meta name="description" content="A birthday page made with love for Anshika.">
+  <title>For Anshika ❤️</title>
+  <style>
+    :root { color-scheme: dark; --pink:#ff82b5; --pale:#ffe1ed; --glass:#ffffff13; }
+    * { box-sizing:border-box; }
+    body {
+      min-height:100vh; margin:0; overflow-x:hidden; color:#fff;
+      font-family:Georgia,"Times New Roman",serif; text-align:center;
+      background:radial-gradient(ellipse at 50% 5%,#7e315e 0,#492247 38%,#1b102b 100%);
+    }
+    button { font:inherit; -webkit-tap-highlight-color:transparent; }
+    .page { min-height:100vh; min-height:100svh; padding:clamp(28px,7vh,64px) 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .hidden { display:none!important; }
+    .wrap { width:min(100%,520px); }
+    h1 { margin:12px 0; color:var(--pale); font-size:clamp(2rem,8vw,3rem); line-height:1.15; }
+    h2 { color:#ffd4e5; font-size:clamp(1.25rem,5vw,1.55rem); }
+    p { line-height:1.75; }
+    .glow { text-shadow:0 0 14px #ff9bc8a8,0 0 30px #ff39895c; }
+    .card { margin:20px auto; padding:clamp(22px,6vw,32px) clamp(18px,5vw,28px); border:1px solid #ffffff35; border-radius:26px; background:var(--glass); box-shadow:0 14px 45px #0003; backdrop-filter:blur(12px); }
+    .heart { font-size:clamp(3.5rem,15vw,5rem); animation:heartbeat 1.4s ease-in-out infinite; }
+    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:8px; margin:8px 5px; padding:13px 22px; border:0; border-radius:999px; color:#fff; background:linear-gradient(120deg,#f33f88,#ff9abe); box-shadow:0 8px 22px #f33f8840; font-weight:700; cursor:pointer; transition:transform .18s,filter .18s; }
+    .button:hover { filter:brightness(1.08); transform:translateY(-2px); }
+    .button:focus-visible,.giftbox:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .button.secondary { background:#ffffff18; border:1px solid #ffffff4a; }
+    #giftGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .giftbox { min-width:0; min-height:140px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:14px 8px; border:1px solid #ffb8da8c; border-radius:20px; color:white; background:linear-gradient(145deg,#a9437d,#4c2059); box-shadow:0 8px 20px #0004; cursor:pointer; transition:transform .2s,opacity .2s; }
+    .giftbox:not(:disabled):hover { transform:translateY(-3px); }
+    .giftbox:active { transform:scale(.97); }
+    .giftbox:disabled { opacity:.42; cursor:not-allowed; }
+    .gifticon { font-size:clamp(2.6rem,12vw,3.4rem); }
+    .giftbox small { margin-top:8px; font-size:.85rem; }
+    #progress { margin-bottom:0; }
+    #giftModal { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:18px; background:#120819ed; }
+    .modal { width:min(100%,400px); padding:28px 22px; border:1px solid #ffc0dc; border-radius:25px; background:linear-gradient(145deg,#702c64,#291539); box-shadow:0 0 40px #ff5caa65; animation:pop .35s ease-out; }
+    .modalgift { font-size:5rem; animation:heartbeat 1.2s infinite; }
+    .cake { font-size:clamp(5rem,24vw,7rem); cursor:pointer; transition:transform .3s; }
+    .cake.cut { transform:rotate(-15deg) scale(1.12); }
+    .fine { opacity:.82; font-size:.92rem; }
+    #confetti { position:fixed; inset:0; z-index:20; overflow:hidden; pointer-events:none; }
+    @keyframes heartbeat { 50% { transform:scale(1.12); } }
+    @keyframes pop { from { transform:scale(.85); opacity:0; } to { transform:scale(1); opacity:1; } }
+    @media (max-width:360px) { .page { padding-inline:12px; } .giftbox { min-height:124px; } .button { padding-inline:17px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div id="confetti" aria-hidden="true"></div>
+  <main>
+    <section class="page" id="home" aria-labelledby="welcomeTitle">
+      <div class="wrap">
+        <div class="heart" aria-hidden="true">💗</div>
+        <h1 class="glow" id="welcomeTitle">A Little Something For Anshika</h1>
+        <div class="card">
+          <p>Some days are special...<br>And some people make those days even more beautiful. 🌸</p>
+          <h2>Are you ready?</h2>
+          <button class="button" type="button" onclick="start()">Open your page <span aria-hidden="true">✨</span></button>
+          <p class="fine">30 December ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="main" aria-labelledby="birthdayTitle" aria-hidden="true">
+      <div class="wrap">
+        <h1 class="glow" id="birthdayTitle">Happy Birthday, Anshika! 🎂</h1>
+        <p>30 December — your special day</p>
+        <div class="card">
+          <div class="heart" aria-hidden="true">💖</div>
+          <h2>Dear Anshika</h2>
+          <p>Today is all about you! May your life be filled with endless happiness, beautiful memories and countless reasons to smile. You deserve the best! ❤️</p>
+        </div>
+        <button class="button secondary" id="musicButton" type="button" onclick="toggleMusic()" aria-pressed="false">🎵 Music on</button>
+        <h2>Your little gifts 🎁</h2>
+        <p>Six surprises are waiting for you...</p>
+        <div class="card">
+          <div id="giftGrid" aria-label="Birthday gifts"></div>
+          <p id="progress" aria-live="polite">0 / 6 gifts opened</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="giftModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+      <div class="modal">
+        <div class="modalgift" aria-hidden="true">🎁</div>
+        <h2 id="modalTitle">A little gift</h2>
+        <p id="modalMessage"></p>
+        <button class="button" type="button" onclick="nextGift()">Open next gift 💝</button>
+      </div>
+    </div>
+
+    <section class="page hidden" id="cakePage" aria-labelledby="cakeTitle" aria-hidden="true">
+      <div class="wrap">
+        <h1 id="cakeTitle">One more special moment! 🎂</h1>
+        <p>Make a beautiful wish, Anshika.</p>
+        <div class="card">
+          <button class="cake" id="cake" type="button" onclick="cutCake()" aria-label="Cut the birthday cake">🎂</button>
+          <h2 id="cakeMessage" aria-live="polite">Tap the cake to cut it! ❤️</h2>
+          <button class="button" type="button" onclick="blowCandles()">Blow the candles 🕯️</button>
+          <p id="blowMessage" aria-live="polite"></p>
+        </div>
+        <button class="button" type="button" onclick="finish()">One last message 💌</button>
+      </div>
+    </section>
+
+    <section class="page hidden" id="ending" aria-labelledby="endingTitle" aria-hidden="true">
+      <div class="wrap">
+        <div class="heart" aria-hidden="true">💝</div>
+        <h1 class="glow" id="endingTitle">Happy Birthday, Anshika!</h1>
+        <div class="card">
+          <h2>A little message for you ❤️</h2>
+          <p>Some people are special not because they are perfect, but because they make little moments memorable.</p>
+          <p>Never stop smiling, never stop dreaming and never forget how wonderful you are.</p>
+          <h2>Stay happy always! 🌷</h2>
+        </div>
+        <p>Made with lots of wishes and love ✨</p>
+        <a class="button" id="shareButton" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share on WhatsApp 💚</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gifts = [
+      { title:"A little letter 💌", message:"Dear Anshika, tumhari smile hamesha bani rahe. Tumhari life mein har din ek nayi khushi lekar aaye. ❤️" },
+      { title:"A little reminder 🎀", message:"Sometimes, people don't realize how special they are. But you are one of those people who make ordinary moments beautiful. May your smile never fade, your dreams always come true, and your life be filled with countless reasons to be happy. ❤️" },
+      { title:"A beautiful wish 🌸", message:"I hope life surprises you with beautiful opportunities, genuine happiness and moments that make you say — this is exactly what I wished for! ✨" },
+      { title:"A secret star ⭐", message:"Never compare your journey with anyone else's. Your story is unique, your dreams are important, and your time to shine will always come. 💫" },
+      { title:"A special gift 🎁", message:"May you always find happiness in little things, courage in difficult times and hope in every new beginning. 🌷" },
+      { title:"The last gift 💖", message:"If there is one wish I could make for you, it would be that you always stay happy, loved and surrounded by beautiful memories. Happy Birthday, Anshika! ❤️" }
+    ];
+    const melody = [262,330,392,330,294,349,440,349,262,330,392,440,392,330,294,349];
+    let opened = 0, active = -1, musicOn = false, audioContext = null, musicTimer = null, noteIndex = 0;
+
+    function showPage(id) {
+      document.querySelectorAll(".page").forEach(page => {
+        const isCurrent = page.id === id;
+        page.classList.toggle("hidden", !isCurrent);
+        page.setAttribute("aria-hidden", String(!isCurrent));
+      });
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+    function start() { showPage("main"); renderGifts(); startMusic(); }
+    function renderGifts() {
+      const grid = document.getElementById("giftGrid");
+      grid.replaceChildren();
+      gifts.forEach((gift, index) => {
+        const box = document.createElement("button");
+        box.type = "button";
+        box.className = "giftbox";
+        box.disabled = index > opened;
+        box.setAttribute("aria-label", `Open gift ${index + 1}`);
+        const icon = document.createElement("span");
+        icon.className = "gifticon";
+        icon.textContent = index <= opened ? "🎁" : "🔒";
+        icon.setAttribute("aria-hidden", "true");
+        const label = document.createElement("small");
+        label.textContent = `Gift ${index + 1}`;
+        box.append(icon, label);
+        if (!box.disabled) box.addEventListener("click", () => openGift(index));
+        grid.append(box);
+      });
+      document.getElementById("progress").textContent = `${opened} / 6 gifts opened`;
+    }
+    function openGift(index) {
+      if (index !== opened) return;
+      active = index;
+      document.getElementById("modalTitle").textContent = gifts[index].title;
+      document.getElementById("modalMessage").textContent = gifts[index].message;
+      document.getElementById("giftModal").classList.remove("hidden");
+      document.querySelector("#giftModal .button").focus();
+      confetti();
+    }
+    function nextGift() {
+      if (active === opened) opened++;
+      document.getElementById("giftModal").classList.add("hidden");
+      renderGifts();
+      if (opened === gifts.length) setTimeout(() => showPage("cakePage"), 450);
+      else document.querySelector("#giftGrid button:not(:disabled)")?.focus();
+    }
+    function confetti() {
+      const area = document.getElementById("confetti");
+      const symbols = ["💖","✨","🌸","🎉","💕"];
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("span");
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.cssText = `position:fixed;left:${Math.random()*100}%;top:-30px;font-size:${18+Math.random()*18}px;transition:top ${1+Math.random()*1.5}s ease,transform 2s ease`;
+        area.append(piece);
+        requestAnimationFrame(() => { piece.style.top = "100vh"; piece.style.transform = "rotate(360deg)"; });
+        setTimeout(() => piece.remove(), 2800);
+      }
+    }
+    function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioContext) audioContext = new AudioContextClass();
+      audioContext.resume();
+      if (musicOn) return;
+      musicOn = true;
+      updateMusicButton();
+      playNote();
+      musicTimer = setInterval(playNote, 420);
+    }
+    function playNote() {
+      if (!audioContext || !musicOn) return;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = melody[noteIndex++ % melody.length];
+      gain.gain.setValueAtTime(.001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.08, audioContext.currentTime + .04);
+      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .36);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + .4);
+    }
+    function updateMusicButton() {
+      const button = document.getElementById("musicButton");
+      button.textContent = musicOn ? "🔇 Music off" : "🎵 Music on";
+      button.setAttribute("aria-pressed", String(musicOn));
+    }
+    function toggleMusic() {
+      if (musicOn) {
+        musicOn = false;
+        clearInterval(musicTimer);
+      } else startMusic();
+      updateMusicButton();
+    }
+    function cutCake() {
+      document.getElementById("cake").classList.add("cut");
+      document.getElementById("cake").textContent = "🍰";
+      document.getElementById("cakeMessage").textContent = "Yay! Cake cutting complete! 🎉❤️";
+      confetti();
+    }
+    function blowCandles() {
+      document.getElementById("cake").textContent = "🍰";
+      document.getElementById("blowMessage").textContent = "All candles are out! Your wish is on its way! ✨";
+      confetti();
+    }
+    function finish() {
+      showPage("ending");
+      document.getElementById("shareButton").href = `https://wa.me/?text=${encodeURIComponent(`A birthday page for you ❤️ ${location.href}`)}`;
+      confetti();
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !document.getElementById("giftModal").classList.contains("hidden")) {
+        document.getElementById("giftModal").classList.add("hidden");
+        document.querySelector("#giftGrid button:not(:disabled)")?.focus();
+      }
+    });
+    renderGifts();
+  </script>
+</body>
+</html>
