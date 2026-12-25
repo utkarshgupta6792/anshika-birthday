@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#24132f">
   <meta name="description" content="A birthday page made with love for Anshika.">
+  <link rel="icon" href="data:,">
   <title>For Anshika ❤️</title>
   <style>
     :root { color-scheme: dark; --pink:#ff82b5; --pale:#ffe1ed; --glass:#ffffff13; }
@@ -187,16 +188,16 @@
         const box = document.createElement("button");
         box.type = "button";
         box.className = "giftbox";
-        box.disabled = index > opened;
-        box.setAttribute("aria-label", `Open gift ${index + 1}`);
+        box.disabled = index !== opened;
+        box.setAttribute("aria-label", index < opened ? `Gift ${index + 1} opened` : `Open gift ${index + 1}`);
         const icon = document.createElement("span");
         icon.className = "gifticon";
-        icon.textContent = index <= opened ? "🎁" : "🔒";
+        icon.textContent = index < opened ? "✅" : index === opened ? "🎁" : "🔒";
         icon.setAttribute("aria-hidden", "true");
         const label = document.createElement("small");
         label.textContent = `Gift ${index + 1}`;
         box.append(icon, label);
-        if (!box.disabled) box.addEventListener("click", () => openGift(index));
+        if (index === opened) box.addEventListener("click", () => openGift(index));
         grid.append(box);
       });
       document.getElementById("progress").textContent = `${opened} / 6 gifts opened`;
